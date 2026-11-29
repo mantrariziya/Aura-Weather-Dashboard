@@ -1,4 +1,3 @@
-import React from "react";
 import { Star, X } from "lucide-react";
 
 export default function Favorites({ favorites, onSelectFavorite, onRemoveFavorite }) {

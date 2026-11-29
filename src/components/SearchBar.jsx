@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Search, MapPin } from "lucide-react";
 import { searchLocations } from "../services/weatherService";
 
@@ -79,7 +79,7 @@ export default function SearchBar({ onSelectLocation }) {
             longitude,
             timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "auto"
           });
-        } catch (err) {
+        } catch {
           onSelectLocation({
             name: "GPS Location",
             country: "",

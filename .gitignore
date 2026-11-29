@@ -7,16 +7,26 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies & build
 node_modules
 dist
 dist-ssr
+out
 *.local
+
+# Python / ML cache if any
+__pycache__/
+*.pkl
+
+# College submission output
+*_Micro_Project_Submission.pdf
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj
@@ -26,4 +36,5 @@ dist-ssr
 # Environment Variables & Credentials
 .env
 .env.*
+!.env.example
 *adminsdk*.json

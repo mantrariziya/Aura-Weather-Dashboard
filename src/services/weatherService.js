@@ -63,3 +63,29 @@ export const getWeatherForecast = async (lat, lon, timezone, isFahrenheit) => {
     throw error;
   }
 };
+
+export const getCitySnapshot = async (city, isFahrenheit) => {
+  const data = await getWeatherForecast(
+    city.latitude,
+    city.longitude,
+    city.timezone || "auto",
+    isFahrenheit
+  );
+  const current = data.current_weather;
+  const hourly = data.hourly;
+  let humidity = "--";
+  if (current && hourly?.time && hourly?.relative_humidity_2m) {
+    const idx = hourly.time.indexOf(current.time);
+    humidity = hourly.relative_humidity_2m[idx !== -1 ? idx : 0] ?? "--";
+  }
+  return {
+    ...city,
+    temperature: current?.temperature ?? null,
+    windspeed: current?.windspeed ?? "--",
+    windUnit: data.current_weather_units?.windspeed || "km/h",
+    weathercode: current?.weathercode ?? 0,
+    humidity,
+    observedTime: current?.time || "",
+    error: false
+  };
+};

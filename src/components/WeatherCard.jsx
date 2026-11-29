@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import * as Icons from "lucide-react";
 import { getWMOInfo } from "../services/weatherService";
 
@@ -71,34 +71,37 @@ export default function WeatherCard({
   };
 
   return (
-    <div className="glass-panel weather-card">
-      <div className="location-info">
-        <h2 className="location-name">{location.name}</h2>
-        <span className="location-country">{location.country}</span>
-        <div className="date-time" style={{ fontWeight: 600, color: "var(--text-primary)", marginTop: "0.5rem" }}>
-          {localTime}
+    <div className="card glass-panel weather-card h-100">
+      <div className="card-body d-flex flex-column align-items-center justify-content-between text-center gap-3 p-4 w-100" style={{ zIndex: 1 }}>
+        <div className="location-info">
+          <h2 className="location-name mb-1">{location.name}</h2>
+          <span className="location-country">{location.country}</span>
+          <div className="date-time" style={{ fontWeight: 600, color: "var(--text-primary)", marginTop: "0.5rem" }}>
+            {localTime}
+          </div>
+          <div style={{ fontSize: "0.75rem", color: "var(--text-secondary)", marginTop: "0.25rem" }}>
+            Last updated: {formatObservedTime(current.time)}
+          </div>
         </div>
-        <div style={{ fontSize: "0.75rem", color: "var(--text-secondary)", marginTop: "0.25rem" }}>
-          Last updated: {formatObservedTime(current.time)}
+
+        <div className="weather-icon-wrapper">
+          <IconComponent size={90} color={color} className="weather-main-icon" />
         </div>
-      </div>
 
-      <div className="weather-icon-wrapper">
-        <IconComponent size={90} color={color} className="weather-main-icon" />
-      </div>
+        <div className="temperature-display">
+          <span className="temp-num">{Math.round(temp)}°{isFahrenheit ? "F" : "C"}</span>
+          <span className="weather-condition">{label}</span>
+        </div>
 
-      <div className="temperature-display">
-        <span className="temp-num">{Math.round(temp)}°{isFahrenheit ? "F" : "C"}</span>
-        <span className="weather-condition">{label}</span>
+        <button
+          type="button"
+          className={`fav-toggle-btn ${isFavorite ? "is-fav" : ""}`}
+          onClick={onToggleFavorite}
+        >
+          <Icons.Heart size={16} className="heart-icon" />
+          {isFavorite ? "Saved to Favorites" : "Add to Favorites"}
+        </button>
       </div>
-
-      <button 
-        className={`fav-toggle-btn ${isFavorite ? "is-fav" : ""}`}
-        onClick={onToggleFavorite}
-      >
-        <Icons.Heart size={16} className="heart-icon" />
-        {isFavorite ? "Saved to Favorites" : "Add to Favorites"}
-      </button>
     </div>
   );
 }
